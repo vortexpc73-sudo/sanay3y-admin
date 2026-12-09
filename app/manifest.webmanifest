@@ -1,0 +1,12 @@
+{
+  "name": "صنايعي - دليلك للصنايعية في مصر",
+  "short_name": "صنايعي",
+  "lang": "ar-EG",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09111f",
+  "theme_color": "#0b1220",
+  "description": "ابحث عن الصنايعي المناسب في محافظات مصر"
+}

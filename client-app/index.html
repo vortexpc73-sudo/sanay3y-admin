@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b2d"><meta name="description" content="صنايعي - دور على الصنايعي المناسب في محافظتك بسهولة">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>صنايعي | دور على صنايعي</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#0b1423;--panel:#132238;--panel2:#182b43;--line:#263d59;--txt:#f4f7fb;--muted:#9eb0c8;--blue:#1688ff;--green:#20b887;--gold:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% -10%,#183b60 0,transparent 42%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1100px;margin:auto;padding:18px}.head{display:flex;align-items:center;gap:12px;padding:8px 0 22px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(140deg,#1688ff,#20b887);display:grid;place-items:center;font-size:26px;font-weight:bold}.brand h1{margin:0;font-size:24px}.brand p{margin:4px 0 0;color:var(--muted);font-size:13px}.hero{background:linear-gradient(120deg,#123c66,#13263e 65%,#163d3d);border:1px solid #315574;border-radius:24px;padding:26px;margin-bottom:18px}.hero h2{font-size:clamp(23px,4vw,34px);margin:0 0 10px}.hero p{color:#c5d5e7;margin:0 0 18px}.searchbox{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:9px}.field{width:100%;min-width:0;padding:13px 14px;border-radius:12px;border:1px solid #3a526f;background:#0b192b;color:var(--txt);outline:none}.primary{background:var(--blue);color:white;border-radius:12px;padding:13px 20px;font-weight:bold}.filters{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}.filters h3{margin:0;font-size:19px}.muted{color:var(--muted)}.chips{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:#d8e5f5;border-radius:30px;padding:9px 14px}.chip.active{background:#123e69;border-color:#1688ff;color:white}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(160deg,#162940,#101d30);border:1px solid var(--line);border-radius:18px;padding:15px;min-width:0}.person{display:flex;align-items:center;gap:12px}.avatar{width:68px;height:68px;border-radius:18px;object-fit:cover;background:#263c56;flex:none}.person h4{margin:0 0 6px;font-size:17px}.person p{margin:0;color:var(--muted);font-size:13px}.rating{color:var(--gold);margin-top:8px;font-size:13px}.meta{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}.tag{background:#20364f;color:#c8d9ed;border-radius:8px;padding:6px 9px;font-size:12px}.bio{color:#b8c7d9;font-size:13px;line-height:1.7;min-height:42px}.actions{display:flex;gap:8px;margin-top:13px}.actions a,.actions button{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:10px 8px;font-size:13px;font-weight:bold}.call{background:#1688ff;color:white}.wa{background:#147d59;color:white}.details{background:#263b55;color:#e9f1fa}.empty,.loading,.error{padding:35px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:16px;grid-column:1/-1}.modal{position:fixed;inset:0;background:#000b;z-index:5;display:none;overflow:auto;padding:18px}.modal.show{display:block}.dialog{max-width:650px;margin:4vh auto;background:#132238;border:1px solid var(--line);border-radius:20px;padding:20px}.dialoghead{display:flex;justify-content:space-between;align-items:center}.close{background:#263b55;color:white;border-radius:10px;padding:9px 13px}.review{border-top:1px solid var(--line);padding:12px 0}.review p{margin:6px 0;color:#c6d4e4;line-height:1.6}.footer{text-align:center;color:#8296b0;padding:28px 0 10px;font-size:12px}.hidden{display:none!important}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.searchbox{grid-template-columns:1fr 1fr}.searchbox input:first-child{grid-column:1/-1}.searchbox button{grid-column:1/-1}}
+@media(max-width:540px){.wrap{padding:13px}.cards{grid-template-columns:1fr}.hero{padding:20px}.person h4{font-size:16px}.filters{align-items:flex-start;flex-direction:column}.searchbox{grid-template-columns:1fr}.searchbox input:first-child,.searchbox button{grid-column:auto}}
+</style></head>
+<body><div class="wrap">
+<header class="head"><div class="logo">ص</div><div class="brand"><h1>صنايعي</h1><p>الصنايعي الصح.. في الوقت الصح</p></div></header>
+<section class="hero"><h2>محتاج صنايعي شاطر؟</h2><p>اختار التخصص والمحافظة، وشوف الصنايعية المتاحين واتواصل معاهم مباشرة.</p>
+<div class="searchbox"><input id="q" class="field" placeholder="اكتب اسم الصنايعي أو التخصص..."><select id="gov" class="field"><option value="">كل المحافظات</option></select><select id="spec" class="field"><option value="">كل التخصصات</option></select><button id="search" class="primary">ابحث</button></div></section>
+<div class="filters"><h3>الصنايعية المتاحين</h3><span id="count" class="muted">جاري التحميل...</span></div>
+<div id="chips" class="chips"></div><section id="cards" class="cards"><div class="loading">بنحمّل الصنايعية...</div></section>
+<footer class="footer">صنايعي © 2026 — خدمة مجانية للبحث والتواصل</footer></div>
+<div id="modal" class="modal"><div class="dialog"><div class="dialoghead"><h2 id="dName">بيانات الصنايعي</h2><button class="close" id="close">إغلاق</button></div><div id="dBody"></div></div></div>
+<script>
+const URL='https://fabbffmlgnhlkkdkiwfr.supabase.co', KEY='sb_publishable_TMuaq1pR89oUHUMLJe8q_Q__rPXX9ag';
+const db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);
+let artisans=[], specialties=[], governorates=[], activeSpec='';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const phone=v=>String(v||'').replace(/\D/g,'');
+function imageUrl(path){if(!path)return '';if(/^https?:\/\//i.test(path))return path;return db.storage.from('artisan-media').getPublicUrl(path).data.publicUrl}
+function stars(n){const v=Number(n||0);return v?('★'.repeat(Math.round(v))+'☆'.repeat(5-Math.round(v))+' '+v.toFixed(1)):'لا توجد تقييمات بعد'}
+async function load(){try{
+ const [a,s,g]=await Promise.all([
+ db.from('artisans').select('id,full_name,phone,whatsapp_phone,age,experience_years,bio,avatar_path,specialty_id,governorate_id,area_id,specialties(name),governorates(name),areas(name),reviews(rating,comment,created_at)').eq('is_published',true).eq('is_blocked',false).order('created_at',{ascending:false}),
+ db.from('specialties').select('id,name,icon').eq('is_active',true).order('sort_order'),
+ db.from('governorates').select('id,name').eq('is_active',true).order('name')
+ ]);
+ if(a.error)throw a.error;if(s.error)throw s.error;if(g.error)throw g.error;
+ artisans=(a.data||[]).map(x=>({...x,avg:(x.reviews||[]).length?(x.reviews.reduce((n,r)=>n+Number(r.rating),0)/x.reviews.length):0,reviewCount:(x.reviews||[]).length}));
+ specialties=s.data||[];governorates=g.data||[];
+ $('gov').innerHTML='<option value="">كل المحافظات</option>'+governorates.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('');
+ $('spec').innerHTML='<option value="">كل التخصصات</option>'+specialties.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('');
+ $('chips').innerHTML='<button class="chip active" data-id="">الكل</button>'+specialties.map(x=>'<button class="chip" data-id="'+x.id+'">'+esc(x.name)+'</button>').join('');
+ $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{activeSpec=b.dataset.id;$('spec').value=activeSpec;$('chips').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
+ render();
+ }catch(e){$('cards').innerHTML='<div class="error">حصلت مشكلة في تحميل البيانات. جرّب تحديث الصفحة.<br><small>'+esc(e.message)+'</small></div>';$('count').textContent='';}}
+function render(){const q=$('q').value.trim().toLowerCase(),gov=$('gov').value,spec=$('spec').value||activeSpec;
+ const rows=artisans.filter(x=>(!gov||x.governorate_id===gov)&&(!spec||x.specialty_id===spec)&&(!q||[x.full_name,x.phone,x.specialties?.name,x.governorates?.name,x.areas?.name].join(' ').toLowerCase().includes(q)));
+ $('count').textContent=rows.length+' صنايعي';
+ $('cards').innerHTML=rows.length?rows.map(x=>{const img=imageUrl(x.avatar_path),wa=phone(x.whatsapp_phone||x.phone);const waNum=wa.startsWith('0')?'2'+wa:wa;return '<article class="card"><div class="person">'+(img?'<img class="avatar" src="'+esc(img)+'" alt="" loading="lazy">':'<div class="avatar" style="display:grid;place-items:center;font-size:27px">👷</div>')+'<div><h4>'+esc(x.full_name)+'</h4><p>'+esc(x.specialties?.name||'صنايعي')+'</p><div class="rating">'+stars(x.avg)+'</div></div></div><div class="meta"><span class="tag">📍 '+esc(x.governorates?.name||'')+(x.areas?.name?' - '+esc(x.areas.name):'')+'</span><span class="tag">خبرة '+Number(x.experience_years||0)+' سنة</span></div><div class="bio">'+esc(x.bio||'تواصل مع الصنايعي لمعرفة التفاصيل.')+'</div><div class="actions"><a class="call" href="tel:'+esc(x.phone)+'">اتصال</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+esc(waNum)+'">واتساب</a><button class="details" data-id="'+x.id+'">التفاصيل</button></div></article>'}).join(''):'<div class="empty">مفيش صنايعية مطابقين للبحث حاليًا.<br>جرّب تخصص أو محافظة تانية.</div>';
+ $('cards').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>details(b.dataset.id));
+}
+function details(id){const x=artisans.find(a=>a.id===id);if(!x)return;$('dName').textContent=x.full_name;
+ const img=imageUrl(x.avatar_path),wa=phone(x.whatsapp_phone||x.phone),waNum=wa.startsWith('0')?'2'+wa:wa;
+ $('dBody').innerHTML=(img?'<img src="'+esc(img)+'" alt="" style="width:110px;height:110px;object-fit:cover;border-radius:18px">':'')+'<p>'+esc(x.specialties?.name||'')+' — '+esc(x.governorates?.name||'')+(x.areas?.name?' / '+esc(x.areas.name):'')+'</p><p>العمر: '+(x.age||'غير محدد')+' | الخبرة: '+Number(x.experience_years||0)+' سنة</p><p>'+esc(x.bio||'')+'</p><p class="rating">'+stars(x.avg)+' ('+x.reviewCount+' تقييم)</p><div class="actions"><a class="call" href="tel:'+esc(x.phone)+'">اتصال</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+esc(waNum)+'">واتساب</a></div><h3>آراء العملاء</h3>'+(x.reviews||[]).length?x.reviews.map(r=>'<div class="review"><div class="rating">'+stars(r.rating)+'</div><p>'+esc(r.comment||'تقييم بدون تعليق')+'</p></div>').join(''):'<p class="muted">لسه مفيش تقييمات للصنايعي ده.</p>';
+ $('modal').classList.add('show')}
+$('search').onclick=render;$('q').addEventListener('keydown',e=>{if(e.key==='Enter')render()});$('gov').onchange=render;$('spec').onchange=()=>{activeSpec=$('spec').value;render()};$('close').onclick=()=>$('modal').classList.remove('show');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+load();
+</script></body></html>
